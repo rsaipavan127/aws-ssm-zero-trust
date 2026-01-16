@@ -58,7 +58,7 @@ With **SSM and IAM-based access**, we can:
 ```bash
 sudo systemctl status amazon-ssm-agent
 
-5. Verify IAM Role from Inside EC2 (IMDSv2)
+### 5. Verify IAM Role from Inside EC2 (IMDSv2)
 
 Step 1: Get token
 
