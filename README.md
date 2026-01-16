@@ -55,23 +55,24 @@ With **SSM and IAM-based access**, we can:
 
 **Check agent status:**
 
-```bash
+
 sudo systemctl status amazon-ssm-agent
 
 ### 5. Verify IAM Role from Inside EC2 (IMDSv2)
 
 Step 1: Get token
-
+```bash
 TOKEN=$(curl -X PUT "http://169.254.169.254/latest/api/token" \
   -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
+```
 
-Step 2: Query IAM role
-
+### Step 2: Query IAM role
+```bash
 curl -H "X-aws-ec2-metadata-token: $TOKEN" \
   http://169.254.169.254/latest/meta-data/iam/info
+```
 
-
-Expected output:
+### Expected output:
 
 {
   "InstanceProfileArn": "arn:aws:iam::123456789012:instance-profile/SSM-test",
@@ -81,7 +82,7 @@ Expected output:
 
 ✅ Confirms EC2 can retrieve credentials securely.
 
-6. Restart SSM Agent
+### 6. Restart SSM Agent
 sudo systemctl restart amazon-ssm-agent
 
 
@@ -91,7 +92,7 @@ Forces re-registration
 
 Ensures instance appears in Systems Manager → Managed Nodes
 
-7. Remove SSH Completely
+### 7. Remove SSH Completely
 
 Go to EC2 → Security Groups → Inbound rules
 
@@ -108,7 +109,7 @@ ssh ec2-user@<public-ip>
 
 Connect via SSM — it should still work ✅
 
-8. Enable Session Manager Logging (Optional but Recommended)
+### 8. Enable Session Manager Logging (Optional but Recommended)
 
 Systems Manager → Session Manager → Preferences
 
